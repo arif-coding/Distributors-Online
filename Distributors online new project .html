@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DistributorsOnline</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+
+        /* ===== TOP BAR ===== */
+        .topbar {
+            background: #1a2a3a;
+            color: #fff;
+            padding: 0 30px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .topbar .brand {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #ffc857;
+        }
+        .topbar .brand span {
+            color: #fff;
+            font-weight: 300;
+        }
+        .topbar nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .topbar nav a,
+        .topbar nav .nav-link {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+            cursor: pointer;
+            color: #cbd5e0;
+        }
+        .topbar nav a:hover,
+        .topbar nav .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+        .topbar nav a.active,
+        .topbar nav .nav-link.active {
+            background: #ffc857;
+            color: #1a2a3a;
+        }
+        .topbar .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: 12px;
+            font-size: 13px;
+        }
+        .topbar .user-badge .role-tag {
+            background: #ffc857;
+            color: #1a2a3a;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+        .topbar .user-badge .logout-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        .topbar .user-badge .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ===== MAIN LAYOUT ===== */
+        .main-wrap {
+            flex: 1;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px 30px 40px;
+            width: 100%;
+        }
+
+        /* ===== PAGE SECTIONS ===== */
+        .page {
+            display: none;
+            animation: fadeUp 0.35s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 28px 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            margin-bottom: 24px;
+            border: 1px solid #e9edf2;
+        }
+        .card h2 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #1a2a3a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h2 small {
+            font-size: 14px;
+            font-weight: 400;
+            color: #7a8a9a;
+        }
+        .card .sub {
+            color: #6a7a8a;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        /* ===== GRID ===== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        @media (max-width: 900px) {
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== STAT CARDS ===== */
+        .stat-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px 24px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #ffc857;
+            border: 1px solid #e9edf2;
+            transition: transform 0.15s;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+        .stat-card .num {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a2a3a;
+        }
+        .stat-card .label {
+            font-size: 14px;
+            color: #7a8a9a;
+            margin-top: 4px;
+        }
+
+        /* ===== FORMS ===== */
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 14px;
+            color: #2a3a4a;
+            margin-bottom: 4px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid #dce1e8;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.2s;
+            background: #fafbfc;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ffc857;
+            background: #fff;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 9px 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+        .btn-primary {
+            background: #1a2a3a;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #2a3a4a;
+        }
+        .btn-warning {
+            background: #ffc857;
+            color: #1a2a3a;
+        }
+        .btn-warning:hover {
+            background: #f0b840;
+        }
+        .btn-danger {
+            background: #e74c3c;
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        .btn-success {
+            background: #27ae60;
+            color: #fff;
+        }
+        .btn-success:hover {
+            background: #1e8449;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #dce1e8;
+            color: #2a3a4a;
+        }
+        .btn-outline:hover {
+            background: #f0f2f5;
+        }
+        .btn-sm {
+            padding: 5px 14px;
+            font-size: 12px;
+        }
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ===== TABLES ===== */
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        table th {
+            background: #f0f2f5;
+            text-align: left;
+            padding: 12px 14px;
+            font-weight: 600;
+            color: #1a2a3a;
+            border-bottom: 2px solid #dce1e8;
+        }
+        table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #e9edf2;
+        }
+        table tr:hover td {
+            background: #f8f9fa;
+        }
+        table .actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== ALERTS ===== */
+        .alert {
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        /* ===== LOGIN BOX ===== */
+        .login-box {
+            max-width: 420px;
+            margin: 40px auto;
+            padding: 36px 32px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e9edf2;
+        }
+        .login-box h2 {
+            text-align: center;
+            font-size: 26px;
+            color: #1a2a3a;
+            margin-bottom: 6px;
+        }
+        .login-box .sub {
+            text-align: center;
+            color: #7a8a9a;
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+        .login-box .switch-link {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+        }
+        .login-box .switch-link a {
+            color: #1a2a3a;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .login-box .switch-link a:hover {
+            color: #ffc857;
+        }
+
+        /* ===== DISTRIBUTOR REGISTER ===== */
+        .register-box {
+            max-width: 560px;
+            margin: 30px auto;
+            padding: 32px 30px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e9edf2;
+        }
+        .register-box h2 {
+            text-align: center;
+            font-size: 24px;
+        }
+
+        /* ===== HERO / SHOUT ===== */
+        .hero {
+            background: linear-gradient(135deg, #1a2a3a 0%, #2a3a4a 100%);
+            color: #fff;
+            padding: 48px 40px;
+            border-radius: 16px;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .hero h1 span {
+            color: #ffc857;
+        }
+        .hero p {
+            font-size: 18px;
+            opacity: 0.85;
+            max-width: 720px;
+            margin: 12px auto 0;
+            line-height: 1.6;
+        }
+
+        /* ===== ABOUT / CONTACT ===== */
+        .about-content p {
+            line-height: 1.7;
+            margin-bottom: 14px;
+            font-size: 15px;
+            color: #3a4a5a;
+        }
+        .about-content ul {
+            padding-left: 20px;
+            margin-bottom: 16px;
+        }
+        .about-content ul li {
+            list-style: disc;
+            margin-bottom: 6px;
+            font-size: 15px;
+            color: #3a4a5a;
+        }
+
+        /* ===== FAQ ===== */
+        .faq-item {
+            border-bottom: 1px solid #e9edf2;
+            padding: 14px 0;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-item .q {
+            font-weight: 600;
+            font-size: 16px;
+            color: #1a2a3a;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-item .q:hover {
+            color: #ffc857;
+        }
+        .faq-item .a {
+            padding-top: 8px;
+            font-size: 15px;
+            color: #4a5a6a;
+            display: none;
+            line-height: 1.6;
+        }
+        .faq-item.open .a {
+            display: block;
+        }
+        .faq-item .q .icon {
+            font-size: 20px;
+            transition: transform 0.25s;
+        }
+        .faq-item.open .q .icon {
+            transform: rotate(180deg);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #1a2a3a;
+            color: #aab5c0;
+            padding: 18px 30px;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 20px;
+            border-top: 3px solid #ffc857;
+        }
+        .footer a {
+            color: #ffc857;
+        }
+
+        /* ===== MISC ===== */
+        .text-center {
+            text-align: center;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .flex {
+            display: flex;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .flex-between {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .topbar {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 12px 16px;
+                gap: 8px;
+            }
+            .topbar .brand {
+                font-size: 18px;
+            }
+            .topbar nav {
+                gap: 4px;
+            }
+            .topbar nav a,
+            .topbar nav .nav-link {
+                padding: 4px 10px;
+                font-size: 12px;
+            }
+            .topbar .user-badge {
+                margin-left: 0;
+                font-size: 12px;
+            }
+            .main-wrap {
+                padding: 16px;
+            }
+            .hero {
+                padding: 28px 20px;
+            }
+            .hero h1 {
+                font-size: 26px;
+            }
+            .hero p {
+                font-size: 15px;
+            }
+            .card {
+                padding: 18px 16px;
+            }
+            .login-box,
+            .register-box {
+                padding: 24px 18px;
+                margin: 20px auto;
+            }
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            .stat-card .num {
+                font-size: 24px;
+            }
+        }
+        @media (max-width: 480px) {
+            .topbar nav a,
+            .topbar nav .nav-link {
+                font-size: 11px;
+                padding: 3px 8px;
+            }
+            .topbar .brand {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOP BAR ===== -->
+    <header class="topbar">
+        <div class="brand">Distributors<span>Online</span></div>
+        <nav id="mainNav">
+            <a class="nav-link active" data-page="home">Home</a>
+            <a class="nav-link" data-page="admin">Admin</a>
+            <a class="nav-link" data-page="distributor">Distributors</a>
+            <a class="nav-link" data-page="salesmanager">Sales Managers</a>
+            <a class="nav-link" data-page="about">About</a>
+            <a class="nav-link" data-page="contact">Contact</a>
+            <a class="nav-link" data-page="feedback">Feedback</a>
+            <a class="nav-link" data-page="faq">FAQ</a>
+            <span class="user-badge hidden" id="userBadge">
+                <span id="userName">User</span>
+                <span class="role-tag" id="userRole">Role</span>
+                <button class="logout-btn" onclick="doLogout()">Logout</button>
+            </span>
+        </nav>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <div class="main-wrap">
+
+        <!-- ===== HOME ===== -->
+        <section id="page-home" class="page active">
+            <div class="hero">
+                <h1>Welcome to <span>DistributorsOnline</span></h1>
+                <p>A web-based platform for maintaining and analyzing product sales. Manage distributors, sales reps, products, and reports — all in one place.</p>
+            </div>
+            <div class="grid-3">
+                <div class="stat-card">
+                    <div class="num" id="statProducts">0</div>
+                    <div class="label">Total Products</div>
+                </div>
+                <div class="stat-card">
+                    <div class="num" id="statDistributors">0</div>
+                    <div class="label">Distributors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="num" id="statSales">0</div>
+                    <div class="label">Sales Records</div>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Quick Navigation</h2>
+                <div class="grid-4">
+                    <div><a href="#" class="btn btn-primary btn-block" onclick="navigateTo('admin')">Admin Panel</a></div>
+                    <div><a href="#" class="btn btn-warning btn-block" onclick="navigateTo('distributor')">Distributor</a></div>
+                    <div><a href="#" class="btn btn-outline btn-block" onclick="navigateTo('salesmanager')">Sales Manager</a></div>
+                    <div><a href="#" class="btn btn-outline btn-block" onclick="navigateTo('about')">About Company</a></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ADMIN ===== -->
+        <section id="page-admin" class="page">
+            <!-- Admin Login -->
+            <div id="adminLogin" class="login-box">
+                <h2>🔐 Admin Login</h2>
+                <p class="sub">Enter your credentials to access the dashboard</p>
+                <form onsubmit="adminLogin(event)">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="adminUser" value="admin" placeholder="admin">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="adminPass" value="admin123" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                </form>
+                <div class="switch-link mt-16">
+                    <span style="color:#7a8a9a;">Default: admin / admin123</span>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="adminDashboard" class="hidden">
+                <div class="flex-between mb-16">
+                    <h2 style="font-size:24px;color:#1a2a3a;">🛠️ Admin Dashboard</h2>
+                    <button class="btn btn-danger btn-sm" onclick="adminLogout()">Logout</button>
+                </div>
+                <div class="grid-3 mb-16">
+                    <div class="stat-card"><div class="num" id="admProdCount">0</div><div class="label">Products</div></div>
+                    <div class="stat-card"><div class="num" id="admDistCount">0</div><div class="label">Distributors</div></div>
+                    <div class="stat-card"><div class="num" id="admSaleCount">0</div><div class="label">Sales</div></div>
+                </div>
+
+                <div class="card">
+                    <h2>📦 Product Management</h2>
+                    <div class="form-row">
+                        <div class="form-group"><label>Product Code</label><input type="text" id="prodCode" placeholder="P001"></div>
+                        <div class="form-group"><label>Product Name</label><input type="text" id="prodName" placeholder="Toaster"></div>
+                        <div class="form-group"><label>Price (₹)</label><input type="number" id="prodPrice" placeholder="1200"></div>
+                        <div class="form-group" style="display:flex;align-items:flex-end;"><button class="btn btn-success" onclick="addProduct()">➕ Add Product</button></div>
+                    </div>
+                    <div id="prodMsg" class="alert hidden"></div>
+                    <div class="table-wrap mt-16">
+                        <table><thead><tr><th>Code</th><th>Name</th><th>Price</th><th>Action</th></tr></thead><tbody id="prodTableBody"></tbody></table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>📊 Sales Reports</h2>
+                    <div class="form-row">
+                        <div class="form-group"><label>From Date</label><input type="date" id="admFromDate"></div>
+                        <div class="form-group"><label>To Date</label><input type="date" id="admToDate"></div>
+                        <div class="form-group"><label>Product</label><select id="admReportProd"><option value="all">All Products</option></select></div>
+                        <div class="form-group" style="display:flex;align-items:flex-end;"><button class="btn btn-primary" onclick="loadAdminReport()">📈 Show Report</button></div>
+                    </div>
+                    <div class="table-wrap mt-16"><table><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Distributor</th><th>Rep</th><th>Reason</th></tr></thead><tbody id="admReportBody"><tr><td colspan="6" class="text-center" style="color:#7a8a9a;">Select filters and click Show Report</td></tr></tbody></table></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== DISTRIBUTOR ===== -->
+        <section id="page-distributor" class="page">
+            <!-- Distributor Login -->
+            <div id="distLoginBox" class="login-box">
+                <h2>📦 Distributor Access</h2>
+                <p class="sub">Login or create a new distributor account</p>
+                <form onsubmit="distLogin(event)">
+                    <div class="form-group"><label>Username</label><input type="text" id="distUser" placeholder="dist1"></div>
+                    <div class="form-group"><label>Password</label><input type="password" id="distPass" placeholder="••••••••"></div>
+                    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                </form>
+                <div class="switch-link">Don't have an account? <a onclick="showDistRegister()">Register here</a></div>
+                <div class="switch-link mt-8" style="font-size:12px;color:#7a8a9a;">Default: dist1 / dist123</div>
+            </div>
+
+            <!-- Distributor Register -->
+            <div id="distRegisterBox" class="register-box hidden">
+                <h2>📝 Register as Distributor</h2>
+                <p class="sub">Fill in your details to create an account</p>
+                <form onsubmit="distRegister(event)">
+                    <div class="form-row">
+                        <div class="form-group"><label>Distributor Code *</label><input type="text" id="regDcode" placeholder="D001" required></div>
+                        <div class="form-group"><label>Username *</label><input type="text" id="regUser" placeholder="dist1" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Password *</label><input type="password" id="regPass" placeholder="••••••••" required></div>
+                        <div class="form-group"><label>Confirm Password *</label><input type="password" id="regPass2" placeholder="••••••••" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Phone</label><input type="text" id="regPhone" placeholder="9876543210"></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="dist@example.com"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Address</label><input type="text" id="regAddr" placeholder="123 Main St"></div>
+                        <div class="form-group"><label>City</label><input type="text" id="regCity" placeholder="Mumbai"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>State</label><input type="text" id="regState" placeholder="Maharashtra"></div>
+                        <div class="form-group"><label>Pincode</label><input type="text" id="regPincode" placeholder="400001"></div>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block">✅ Register</button>
+                </form>
+                <div class="switch-link mt-16">Already have an account? <a onclick="showDistLogin()">Login here</a></div>
+            </div>
+
+            <!-- Distributor Dashboard -->
+            <div id="distDashboard" class="hidden">
+                <div class="flex-between mb-16">
+                    <h2 style="font-size:24px;color:#1a2a3a;">📦 Distributor Dashboard <span id="distDcode" style="font-size:16px;font-weight:400;color:#7a8a9a;"></span></h2>
+                    <button class="btn btn-danger btn-sm" onclick="distLogout()">Logout</button>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h2>📋 Product List</h2>
+                        <div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Price</th></tr></thead><tbody id="distProdTable"></tbody></table></div>
+                    </div>
+                    <div class="card">
+                        <h2>📝 Record Sale</h2>
+                        <form onsubmit="recordSale(event)">
+                            <div class="form-group"><label>Product</label><select id="saleProduct" required></select></div>
+                            <div class="form-group"><label>Quantity</label><input type="number" id="saleQty" min="1" value="1" required></div>
+                            <div class="form-group"><label>Reason / Note</label><input type="text" id="saleReason" placeholder="Bulk order, seasonal, etc."></div>
+                            <div class="form-group"><label>Sales Rep Code (optional)</label><input type="text" id="saleRepCode" placeholder="R001"></div>
+                            <button type="submit" class="btn btn-success btn-block">💾 Record Sale</button>
+                        </form>
+                        <div id="saleMsg" class="alert hidden mt-16"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>📊 My Sales History</h2>
+                    <div class="form-row">
+                        <div class="form-group"><label>From</label><input type="date" id="distRepFrom"></div>
+                        <div class="form-group"><label>To</label><input type="date" id="distRepTo"></div>
+                        <div class="form-group" style="display:flex;align-items:flex-end;"><button class="btn btn-primary" onclick="loadDistReport()">🔍 Show</button></div>
+                    </div>
+                    <div class="table-wrap mt-16"><table><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Rep</th><th>Reason</th></tr></thead><tbody id="distReportBody"><tr><td colspan="5" class="text-center" style="color:#7a8a9a;">No sales recorded yet.</td></tr></tbody></table></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SALES MANAGER ===== -->
+        <section id="page-salesmanager" class="page">
+            <div id="smLogin" class="login-box">
+                <h2>📈 Sales Manager Login</h2>
+                <p class="sub">Access sales reports and product catalog</p>
+                <form onsubmit="smLogin(event)">
+                    <div class="form-group"><label>Username</label><input type="text" id="smUser" value="mgr1" placeholder="mgr1"></div>
+                    <div class="form-group"><label>Password</label><input type="password" id="smPass" value="mgr123" placeholder="••••••••"></div>
+                    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                </form>
+                <div class="switch-link mt-8" style="font-size:12px;color:#7a8a9a;">Default: mgr1 / mgr123</div>
+            </div>
+
+            <div id="smDashboard" class="hidden">
+                <div class="flex-between mb-16">
+                    <h2 style="font-size:24px;color:#1a2a3a;">📈 Sales Manager Dashboard</h2>
+                    <button class="btn btn-danger btn-sm" onclick="smLogout()">Logout</button>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h2>📋 Product Catalog</h2>
+                        <div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Price</th></tr></thead><tbody id="smProdTable"></tbody></table></div>
+                    </div>
+                    <div class="card">
+                        <h2>📊 Sales Reports</h2>
+                        <div class="form-group"><label>From</label><input type="date" id="smRepFrom"></div>
+                        <div class="form-group"><label>To</label><input type="date" id="smRepTo"></div>
+                        <div class="form-group"><label>Product</label><select id="smRepProd"><option value="all">All</option></select></div>
+                        <button class="btn btn-primary btn-block" onclick="loadSMReport()">📈 Show Report</button>
+                        <div class="table-wrap mt-16"><table><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Distributor</th><th>Reason</th></tr></thead><tbody id="smReportBody"><tr><td colspan="5" class="text-center" style="color:#7a8a9a;">Run a report to see data.</td></tr></tbody></table></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT ===== -->
+        <section id="page-about" class="page">
+            <div class="hero" style="background:linear-gradient(135deg,#2a3a4a,#1a2a3a);">
+                <h1>About <span>ABC Company</span></h1>
+                <p>Leading manufacturer of household electrical appliances, auto accessories, health care products, fluorescent products, and security alarms.</p>
+            </div>
+            <div class="card about-content">
+                <p><strong>ABC Company</strong> is an International Holdings Ltd. with a strong presence in Western Europe and Asia. We manufacture over 300 models of electrical appliances including toasters, coffee makers, blenders, hand mixers, electric irons, water boilers, hair dryers, and vacuum cleaners.</p>
+                <p>Our products are distributed to over 600 active accounts in more than 100 countries. Europe has been our biggest and most steady market over the years.</p>
+                <p><strong>Group products include:</strong></p>
+                <ul>
+                    <li><strong>Household electrical appliances</strong> — Toasters, coffee makers, blenders, mixers, irons, water boilers, hair dryers, vacuum cleaners.</li>
+                    <li><strong>Auto Accessories</strong> — Over 50 models of car vacuum cleaners, fans, air pumps, and polishers.</li>
+                    <li><strong>Beauty care products</strong> — Over 60 models of hair dryers, curlers, infra-red massagers, foot-baths, facial saunas, and cleansers.</li>
+                    <li><strong>Fluorescent products</strong> — Over 50 models of car lights, lamps, multi-function torches, and lanterns.</li>
+                    <li><strong>Security alarms</strong> — Over 10 models of personal alarms and sensor lights.</li>
+                </ul>
+                <p>The Group has a strong R&D team of 80 personnel. Production is highly integrated: tooling, plastic injection moulding, die-stamping, assembly, ultrasonic welding, pad-printing, functional testing, and packaging. Major raw materials include plastic resins, sheet metal, and electric motors, sourced from over 300 suppliers globally.</p>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section id="page-contact" class="page">
+            <div class="hero" style="background:linear-gradient(135deg,#2a3a4a,#1a2a3a);">
+                <h1>📞 Contact <span>Us</span></h1>
+                <p>We'd love to hear from you. Reach out for product inquiries, support, or partnership.</p>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h2>📍 Office Address</h2>
+                    <p style="line-height:1.8;font-size:15px;">
+                        <strong>ABC Company</strong><br>
+                        123 Industrial Estate,<br>
+                        Andheri East, Mumbai - 400093<br>
+                        Maharashtra, India
+                    </p>
+                    <p style="line-height:1.8;font-size:15px;margin-top:12px;">
+                        📞 <strong>Phone:</strong> +91 22 1234 5678<br>
+                        📧 <strong>Email:</strong> info@abccompany.com<br>
+                        🌐 <strong>Web:</strong> www.abccompany.com
+                    </p>
+                </div>
+                <div class="card">
+                    <h2>📧 Send a Message</h2>
+                    <form onsubmit="handleContact(event)">
+                        <div class="form-group"><label>Your Name *</label><input type="text" id="contactName" required></div>
+                        <div class="form-group"><label>Email *</label><input type="email" id="contactEmail" required></div>
+                        <div class="form-group"><label>Subject</label><input type="text" id="contactSubject" placeholder="General Enquiry"></div>
+                        <div class="form-group"><label>Message *</label><textarea id="contactMsg" rows="4" required></textarea></div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                    <div id="contactMsgAlert" class="alert hidden mt-16"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FEEDBACK ===== -->
+        <section id="page-feedback" class="page">
+            <div class="hero" style="background:linear-gradient(135deg,#2a3a4a,#1a2a3a);">
+                <h1>✍️ <span>Feedback</span></h1>
+                <p>Your feedback helps us improve. Let us know your thoughts!</p>
+            </div>
+            <div class="card" style="max-width:640px;margin:0 auto;">
+                <h2>Feedback Form</h2>
+                <form onsubmit="submitFeedback(event)">
+                    <div class="form-row">
+                        <div class="form-group"><label>Name *</label><input type="text" id="fbName" required></div>
+                        <div class="form-group"><label>Email *</label><input type="email" id="fbEmail" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Phone</label><input type="text" id="fbPhone" placeholder="9876543210"></div>
+                        <div class="form-group"><label>Subject</label>
+                            <select id="fbSubject"><option>General Enquiry</option><option>Sales Enquiry</option><option>Products Enquiry</option><option>Special Request</option><option>Website Comment</option></select>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Message *</label><textarea id="fbMsg" rows="4" required></textarea></div>
+                    <button type="submit" class="btn btn-warning btn-block">Submit Feedback</button>
+                </form>
+                <div id="fbMsgAlert" class="alert hidden mt-16"></div>
+            </div>
+        </section>
+
+        <!-- ===== FAQ ===== -->
+        <section id="page-faq" class="page">
+            <div class="hero" style="background:linear-gradient(135deg,#2a3a4a,#1a2a3a);">
+                <h1>❓ Frequently Asked <span>Questions</span></h1>
+                <p>Quick answers to the most common queries.</p>
+            </div>
+            <div class="card">
+                <div class="faq-item open">
+                    <div class="q" onclick="toggleFaq(this)">What should I do to become a Distributor? <span class="icon">▾</span></div>
+                    <div class="a">To become a distributor, you need to pay a deposit amount of ₹10,000 to the company. Payment should be made via Credit Card only. Once registered, you can log in and start recording sales.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="q" onclick="toggleFaq(this)">What are the products of the company? <span class="icon">▾</span></div>
+                    <div class="a">We manufacture over 300 models of electrical appliances including toasters, coffee makers, blenders, hand mixers, electric irons, water boilers, hair dryers, vacuum cleaners, auto accessories, beauty care products, fluorescent products, and security alarms.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="q" onclick="toggleFaq(this)">Is there any valid period for the payment of amount? <span class="icon">▾</span></div>
+                    <div class="a">Yes, payment must be made within the specified invoice period. For further details, please contact the Head Office.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="q" onclick="toggleFaq(this)">How can I view my sales reports? <span class="icon">▾</span></div>
+                    <div class="a">Once logged in as a Distributor or Sales Manager, navigate to your dashboard and use the "Sales History" or "Sales Reports" section to filter by date and product.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="q" onclick="toggleFaq(this)">How do I change my password? <span class="icon">▾</span></div>
+                    <div class="a">Currently, password changes can be done by contacting the admin. We are working on a self-service password reset feature.</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>Copyright &copy; 2026 — All Rights Reserved — <a href="#">DistributorsOnline</a> &nbsp;|&nbsp; Created by <a href="#">Arif</a></p>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ============================================================
+        // DATA LAYER (localStorage)
+        // ============================================================
+
+        function getData(key, defaultVal) {
+            try { return JSON.parse(localStorage.getItem(key)) || defaultVal; } catch (e) { return defaultVal; }
+        }
+
+        function setData(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+        // --- Initial seed data ---
+        function seedData() {
+            if (!localStorage.getItem('products')) {
+                setData('products', [
+                    { pcode: 'P001', pname: 'Toaster', amount: 1200 },
+                    { pcode: 'P002', pname: 'Coffee Maker', amount: 2500 },
+                    { pcode: 'P003', pname: 'Blender', amount: 1800 },
+                    { pcode: 'P004', pname: 'Electric Iron', amount: 900 },
+                    { pcode: 'P005', pname: 'Hair Dryer', amount: 1500 },
+                ]);
+            }
+            if (!localStorage.getItem('distributors')) {
+                setData('distributors', [
+                    { dcode: 'D001', userid: 'dist1', password: 'dist123', phone: '9876543210',
+                        email: 'dist1@example.com', address: '123 Main St', city: 'Mumbai',
+                    state: 'Maharashtra', pincode: '400001' },
+                    { dcode: 'D002', userid: 'dist2', password: 'dist123', phone: '9876543211',
+                        email: 'dist2@example.com', address: '456 Park Ave', city: 'Delhi',
+                    state: 'Delhi', pincode: '110001' },
+                ]);
+            }
+            if (!localStorage.getItem('sales')) {
+                setData('sales', [
+                    { id: 1, rsdate: '2026-06-28', pcode: 'P001', quantity: 5, dcode: 'D001', rcode: 'R001',
+                        reason: 'Bulk order' },
+                    { id: 2, rsdate: '2026-06-29', pcode: 'P003', quantity: 3, dcode: 'D002', rcode: 'R002',
+                        reason: 'Seasonal demand' },
+                ]);
+            }
+            if (!localStorage.getItem('salesReps')) {
+                setData('salesReps', [
+                    { scode: 'R001', userid: 'mgr1', password: 'mgr123', name: 'Rajesh Kumar' },
+                    { scode: 'R002', userid: 'mgr2', password: 'mgr123', name: 'Priya Sharma' },
+                ]);
+            }
+            if (!localStorage.getItem('feedback')) {
+                setData('feedback', []);
+            }
+            if (!localStorage.getItem('contacts')) {
+                setData('contacts', []);
+            }
+            if (!localStorage.getItem('addresses')) {
+                setData('addresses', [
+                    { code: 'D001', add1: '123 Main St', add2: '', city: 'Mumbai', state: 'Maharashtra',
+                        pincode: '400001' },
+                ]);
+            }
+            // ensure sale id counter
+            if (!localStorage.getItem('saleIdCounter')) {
+                setData('saleIdCounter', 3);
+            }
+        }
+        seedData();
+
+        // ============================================================
+        // HELPERS
+        // ============================================================
+
+        function getProducts() { return getData('products', []); }
+
+        function setProducts(p) { setData('products', p); }
+
+        function getDistributors() { return getData('distributors', []); }
+
+        function setDistributors(d) { setData('distributors', d); }
+
+        function getSales() { return getData('sales', []); }
+
+        function setSales(s) { setData('sales', s); }
+
+        function getSalesReps() { return getData('salesReps', []); }
+
+        function getFeedback() { return getData('feedback', []); }
+
+        function setFeedback(f) { setData('feedback', f); }
+
+        function getContacts() { return getData('contacts', []); }
+
+        function setContacts(c) { setData('contacts', c); }
+
+        function getAddresses() { return getData('addresses', []); }
+
+        function setAddresses(a) { setData('addresses', a); }
+
+        function getSaleId() { let c = getData('saleIdCounter', 1);
+            setData('saleIdCounter', c + 1); return c; }
+
+        function todayStr() { return new Date().toISOString().slice(0, 10); }
+
+        function formatDate(d) { if (!d) return '-'; const parts = d.split('-'); return parts[2] + '/' + parts[1] + '/' +
+            parts[0]; }
+
+        function showAlert(el, msg, type) {
+            el.textContent = msg;
+            el.className = 'alert alert-' + type;
+            el.classList.remove('hidden');
+        }
+
+        function hideAlert(el) { el.classList.add('hidden'); }
+
+        // ============================================================
+        // NAVIGATION
+        // ============================================================
+
+        const pageMap = {
+            home: 'page-home',
+            admin: 'page-admin',
+            distributor: 'page-distributor',
+            salesmanager: 'page-salesmanager',
+            about: 'page-about',
+            contact: 'page-contact',
+            feedback: 'page-feedback',
+            faq: 'page-faq'
+        };
+
+        function navigateTo(page) {
+            // hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageMap[page]);
+            if (target) target.classList.add('active');
+            // update nav
+            document.querySelectorAll('#mainNav .nav-link').forEach(l => l.classList.remove('active'));
+            const link = document.querySelector(`#mainNav .nav-link[data-page="${page}"]`);
+            if (link) link.classList.add('active');
+            // if page is admin/distributor/salesmanager, show login or dashboard
+            if (page === 'admin') renderAdminView();
+            if (page === 'distributor') renderDistView();
+            if (page === 'salesmanager') renderSMView();
+            // update stats on home
+            if (page === 'home') updateHomeStats();
+            // refresh product dropdowns
+            populateProductSelects();
+        }
+
+        // nav click handlers
+        document.querySelectorAll('#mainNav .nav-link').forEach(el => {
+            el.addEventListener('click', function(e) {
+                e.preventDefault();
+                const page = this.dataset.page;
+                navigateTo(page);
+            });
+        });
+
+        // ============================================================
+        // HOME STATS
+        // ============================================================
+
+        function updateHomeStats() {
+            document.getElementById('statProducts').textContent = getProducts().length;
+            document.getElementById('statDistributors').textContent = getDistributors().length;
+            document.getElementById('statSales').textContent = getSales().length;
+        }
+
+        // ============================================================
+        // ADMIN
+        // ============================================================
+
+        let adminLoggedIn = false;
+
+        function adminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('adminUser').value.trim();
+            const p = document.getElementById('adminPass').value.trim();
+            // hardcoded admin
+            if (u === 'admin' && p === 'admin123') {
+                adminLoggedIn = true;
+                renderAdminView();
+            } else {
+                alert('Invalid admin credentials. Use admin / admin123');
+            }
+        }
+
+        function adminLogout() { adminLoggedIn = false;
+            renderAdminView(); }
+
+        function renderAdminView() {
+            const login = document.getElementById('adminLogin');
+            const dash = document.getElementById('adminDashboard');
+            if (adminLoggedIn) {
+                login.classList.add('hidden');
+                dash.classList.remove('hidden');
+                refreshAdminDashboard();
+            } else {
+                login.classList.remove('hidden');
+                dash.classList.add('hidden');
+            }
+        }
+
+        function refreshAdminDashboard() {
+            const prods = getProducts();
+            const dists = getDistributors();
+            const sales = getSales();
+            document.getElementById('admProdCount').textContent = prods.length;
+            document.getElementById('admDistCount').textContent = dists.length;
+            document.getElementById('admSaleCount').textContent = sales.length;
+            renderAdminProducts(prods);
+            // populate report product dropdown
+            populateReportProductSelect('admReportProd');
+            // load report default
+            loadAdminReport();
+        }
+
+        function renderAdminProducts(prods) {
+            const tbody = document.getElementById('prodTableBody');
+            if (!prods.length) {
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center" style="color:#7a8a9a;">No products added yet.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = prods.map(p => `
+                <tr>
+                    <td><strong>${p.pcode}</strong></td>
+                    <td>${p.pname}</td>
+                    <td>₹${p.amount}</td>
+                    <td><button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.pcode}')">Delete</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function addProduct() {
+            const code = document.getElementById('prodCode').value.trim().toUpperCase();
+            const name = document.getElementById('prodName').value.trim();
+            const price = parseInt(document.getElementById('prodPrice').value.trim());
+            const msg = document.getElementById('prodMsg');
+            if (!code || !name || !price) {
+                showAlert(msg, 'Please fill all fields.', 'danger');
+                return;
+            }
+            let prods = getProducts();
+            if (prods.find(p => p.pcode === code)) {
+                showAlert(msg, `Product ${code} already exists.`, 'danger');
+                return;
+            }
+            prods.push({ pcode: code, pname: name, amount: price });
+            setProducts(prods);
+            document.getElementById('prodCode').value = '';
+            document.getElementById('prodName').value = '';
+            document.getElementById('prodPrice').value = '';
+            showAlert(msg, `✅ Product ${code} added successfully!`, 'success');
+            refreshAdminDashboard();
+            populateProductSelects();
+            setTimeout(() => hideAlert(msg), 3000);
+        }
+
+        function deleteProduct(code) {
+            if (!confirm(`Delete product ${code}?`)) return;
+            let prods = getProducts().filter(p => p.pcode !== code);
+            setProducts(prods);
+            refreshAdminDashboard();
+            populateProductSelects();
+        }
+
+        function loadAdminReport() {
+            const from = document.getElementById('admFromDate').value;
+            const to = document.getElementById('admToDate').value;
+            const prodFilter = document.getElementById('admReportProd').value;
+            const sales = getSales();
+            const prods = getProducts();
+            const dists = getDistributors();
+            const reps = getSalesReps();
+
+            let filtered = sales;
+            if (from) filtered = filtered.filter(s => s.rsdate >= from);
+            if (to) filtered = filtered.filter(s => s.rsdate <= to);
+            if (prodFilter !== 'all') filtered = filtered.filter(s => s.pcode === prodFilter);
+
+            const tbody = document.getElementById('admReportBody');
+            if (!filtered.length) {
+                tbody.innerHTML =
+                    '<tr><td colspan="6" class="text-center" style="color:#7a8a9a;">No sales records match the filters.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = filtered.map(s => {
+                const p = prods.find(x => x.pcode === s.pcode);
+                const d = dists.find(x => x.dcode === s.dcode);
+                const r = reps.find(x => x.scode === s.rcode);
+                return `<tr>
+                    <td>${formatDate(s.rsdate)}</td>
+                    <td>${p ? p.pname : s.pcode}</td>
+                    <td>${s.quantity}</td>
+                    <td>${d ? d.dcode + ' (' + d.userid + ')' : s.dcode}</td>
+                    <td>${r ? r.userid : s.rcode || '-'}</td>
+                    <td>${s.reason || '-'}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        function populateReportProductSelect(id) {
+            const sel = document.getElementById(id);
+            if (!sel) return;
+            const prods = getProducts();
+            sel.innerHTML = '<option value="all">All Products</option>' +
+                prods.map(p => `<option value="${p.pcode}">${p.pcode} - ${p.pname}</option>`).join('');
+        }
+
+        // ============================================================
+        // DISTRIBUTOR
+        // ============================================================
+
+        let distLoggedIn = false;
+        let distUserData = null;
+
+        function showDistRegister() {
+            document.getElementById('distLoginBox').classList.add('hidden');
+            document.getElementById('distRegisterBox').classList.remove('hidden');
+        }
+
+        function showDistLogin() {
+            document.getElementById('distLoginBox').classList.remove('hidden');
+            document.getElementById('distRegisterBox').classList.add('hidden');
+        }
+
+        function distLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('distUser').value.trim();
+            const p = document.getElementById('distPass').value.trim();
+            const dists = getDistributors();
+            const found = dists.find(d => d.userid === u && d.password === p);
+            if (found) {
+                distLoggedIn = true;
+                distUserData = found;
+                renderDistView();
+            } else {
+                alert('Invalid distributor credentials. Try dist1 / dist123');
+            }
+        }
+
+        function distRegister(e) {
+            e.preventDefault();
+            const dcode = document.getElementById('regDcode').value.trim().toUpperCase();
+            const user = document.getElementById('regUser').value.trim();
+            const pass = document.getElementById('regPass').value.trim();
+            const pass2 = document.getElementById('regPass2').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const addr = document.getElementById('regAddr').value.trim();
+            const city = document.getElementById('regCity').value.trim();
+            const state = document.getElementById('regState').value.trim();
+            const pincode = document.getElementById('regPincode').value.trim();
+
+            if (!dcode || !user || !pass || !pass2) {
+                alert('Please fill all required fields (*).');
+                return;
+            }
+            if (pass !== pass2) {
+                alert('Passwords do not match.');
+                return;
+            }
+            if (pass.length < 4) {
+                alert('Password must be at least 4 characters.');
+                return;
+            }
+            let dists = getDistributors();
+            if (dists.find(d => d.dcode === dcode)) {
+                alert(`Distributor code ${dcode} already exists.`);
+                return;
+            }
+            if (dists.find(d => d.userid === user)) {
+                alert(`Username ${user} already taken.`);
+                return;
+            }
+            dists.push({ dcode, userid: user, password: pass, phone, email, address: addr, city, state, pincode });
+            setDistributors(dists);
+            // also add address
+            let addrs = getAddresses();
+            addrs.push({ code: dcode, add1: addr, add2: '', city, state, pincode });
+            setAddresses(addrs);
+            alert('✅ Registration successful! Please login.');
+            showDistLogin();
+            document.getElementById('distUser').value = user;
+            document.getElementById('distPass').value = pass;
+        }
+
+        function distLogout() { distLoggedIn = false;
+            distUserData = null;
+            renderDistView(); }
+
+        function renderDistView() {
+            const loginBox = document.getElementById('distLoginBox');
+            const regBox = document.getElementById('distRegisterBox');
+            const dash = document.getElementById('distDashboard');
+            if (distLoggedIn && distUserData) {
+                loginBox.classList.add('hidden');
+                regBox.classList.add('hidden');
+                dash.classList.remove('hidden');
+                document.getElementById('distDcode').textContent = '— ' + distUserData.dcode;
+                refreshDistDashboard();
+            } else {
+                loginBox.classList.remove('hidden');
+                regBox.classList.add('hidden');
+                dash.classList.add('hidden');
+            }
+        }
+
+        function refreshDistDashboard() {
+            // product list
+            const prods = getProducts();
+            const tbody = document.getElementById('distProdTable');
+            if (!prods.length) {
+                tbody.innerHTML = '<tr><td colspan="3" class="text-center" style="color:#7a8a9a;">No products available.</td></tr>';
+            } else {
+                tbody.innerHTML = prods.map(p =>
+                    `<tr><td>${p.pcode}</td><td>${p.pname}</td><td>₹${p.amount}</td></tr>`
+                ).join('');
+            }
+            // sale product dropdown
+            populateSaleProductSelect();
+            // sales history
+            loadDistReport();
+        }
+
+        function populateSaleProductSelect() {
+            const sel = document.getElementById('saleProduct');
+            const prods = getProducts();
+            sel.innerHTML = prods.map(p => `<option value="${p.pcode}">${p.pcode} - ${p.pname}</option>`).join('');
+        }
+
+        function populateProductSelects() {
+            populateSaleProductSelect();
+            populateReportProductSelect('admReportProd');
+            populateReportProductSelect('smRepProd');
+        }
+
+        function recordSale(e) {
+            e.preventDefault();
+            const pcode = document.getElementById('saleProduct').value;
+            const qty = parseInt(document.getElementById('saleQty').value);
+            const reason = document.getElementById('saleReason').value.trim();
+            const rcode = document.getElementById('saleRepCode').value.trim().toUpperCase() || 'R001';
+            const msg = document.getElementById('saleMsg');
+
+            if (!pcode || !qty || qty < 1) {
+                showAlert(msg, 'Please select a product and enter quantity.', 'danger');
+                return;
+            }
+            const sales = getSales();
+            sales.push({
+                id: getSaleId(),
+                rsdate: todayStr(),
+                pcode,
+                quantity: qty,
+                dcode: distUserData.dcode,
+                rcode,
+                reason: reason || 'Regular sale'
+            });
+            setSales(sales);
+            document.getElementById('saleQty').value = 1;
+            document.getElementById('saleReason').value = '';
+            document.getElementById('saleRepCode').value = '';
+            showAlert(msg, `✅ Sale recorded for ${pcode} (Qty: ${qty})`, 'success');
+            loadDistReport();
+            updateHomeStats();
+            setTimeout(() => hideAlert(msg), 3000);
+        }
+
+        function loadDistReport() {
+            const from = document.getElementById('distRepFrom').value;
+            const to = document.getElementById('distRepTo').value;
+            const sales = getSales().filter(s => s.dcode === distUserData.dcode);
+            const prods = getProducts();
+            let filtered = sales;
+            if (from) filtered = filtered.filter(s => s.rsdate >= from);
+            if (to) filtered = filtered.filter(s => s.rsdate <= to);
+
+            const tbody = document.getElementById('distReportBody');
+            if (!filtered.length) {
+                tbody.innerHTML =
+                    '<tr><td colspan="5" class="text-center" style="color:#7a8a9a;">No sales recorded for this period.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = filtered.map(s => {
+                const p = prods.find(x => x.pcode === s.pcode);
+                return `<tr>
+                    <td>${formatDate(s.rsdate)}</td>
+                    <td>${p ? p.pname : s.pcode}</td>
+                    <td>${s.quantity}</td>
+                    <td>${s.rcode || '-'}</td>
+                    <td>${s.reason || '-'}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        // ============================================================
+        // SALES MANAGER
+        // ============================================================
+
+        let smLoggedIn = false;
+        let smUserData = null;
+
+        function smLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('smUser').value.trim();
+            const p = document.getElementById('smPass').value.trim();
+            const reps = getSalesReps();
+            const found = reps.find(r => r.userid === u && r.password === p);
+            if (found) {
+                smLoggedIn = true;
+                smUserData = found;
+                renderSMView();
+            } else {
+                alert('Invalid Sales Manager credentials. Try mgr1 / mgr123');
+            }
+        }
+
+        function smLogout() { smLoggedIn = false;
+            smUserData = null;
+            renderSMView(); }
+
+        function renderSMView() {
+            const login = document.getElementById('smLogin');
+            const dash = document.getElementById('smDashboard');
+            if (smLoggedIn && smUserData) {
+                login.classList.add('hidden');
+                dash.classList.remove('hidden');
+                refreshSMDashboard();
+            } else {
+                login.classList.remove('hidden');
+                dash.classList.add('hidden');
+            }
+        }
+
+        function refreshSMDashboard() {
+            // product list
+            const prods = getProducts();
+            const tbody = document.getElementById('smProdTable');
+            if (!prods.length) {
+                tbody.innerHTML = '<tr><td colspan="3" class="text-center" style="color:#7a8a9a;">No products.</td></tr>';
+            } else {
+                tbody.innerHTML = prods.map(p =>
+                    `<tr><td>${p.pcode}</td><td>${p.pname}</td><td>₹${p.amount}</td></tr>`
+                ).join('');
+            }
+            populateReportProductSelect('smRepProd');
+            loadSMReport();
+        }
+
+        function loadSMReport() {
+            const from = document.getElementById('smRepFrom').value;
+            const to = document.getElementById('smRepTo').value;
+            const prodFilter = document.getElementById('smRepProd').value;
+            const sales = getSales();
+            const prods = getProducts();
+            const dists = getDistributors();
+
+            let filtered = sales;
+            if (from) filtered = filtered.filter(s => s.rsdate >= from);
+            if (to) filtered = filtered.filter(s => s.rsdate <= to);
+            if (prodFilter !== 'all') filtered = filtered.filter(s => s.pcode === prodFilter);
+
+            const tbody = document.getElementById('smReportBody');
+            if (!filtered.length) {
+                tbody.innerHTML =
+                    '<tr><td colspan="5" class="text-center" style="color:#7a8a9a;">No sales records match.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = filtered.map(s => {
+                const p = prods.find(x => x.pcode === s.pcode);
+                const d = dists.find(x => x.dcode === s.dcode);
+                return `<tr>
+                    <td>${formatDate(s.rsdate)}</td>
+                    <td>${p ? p.pname : s.pcode}</td>
+                    <td>${s.quantity}</td>
+                    <td>${d ? d.dcode + ' (' + d.userid + ')' : s.dcode}</td>
+                    <td>${s.reason || '-'}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        // ============================================================
+        // CONTACT
+        // ============================================================
+
+        function handleContact(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const subject = document.getElementById('contactSubject').value.trim() || 'General Enquiry';
+            const msg = document.getElementById('contactMsg').value.trim();
+            const alertEl = document.getElementById('contactMsgAlert');
+            if (!name || !email || !msg) {
+                showAlert(alertEl, 'Please fill all required fields (*).', 'danger');
+                return;
+            }
+            const contacts = getContacts();
+            contacts.push({ name, email, subject, message: msg, date: todayStr() });
+            setContacts(contacts);
+            showAlert(alertEl, '✅ Your message has been sent. We\'ll get back to you soon!', 'success');
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactSubject').value = '';
+            document.getElementById('contactMsg').value = '';
+            setTimeout(() => hideAlert(alertEl), 4000);
+        }
+
+        // ============================================================
+        // FEEDBACK
+        // ============================================================
+
+        function submitFeedback(e) {
+            e.preventDefault();
+            const name = document.getElementById('fbName').value.trim();
+            const email = document.getElementById('fbEmail').value.trim();
+            const phone = document.getElementById('fbPhone').value.trim();
+            const subject = document.getElementById('fbSubject').value;
+            const msg = document.getElementById('fbMsg').value.trim();
+            const alertEl = document.getElementById('fbMsgAlert');
+            if (!name || !email || !msg) {
+                showAlert(alertEl, 'Please fill all required fields (*).', 'danger');
+                return;
+            }
+            const fb = getFeedback();
+            fb.push({ name, email, phone, subject, message: msg, date: todayStr() });
+            setFeedback(fb);
+            showAlert(alertEl, '✅ Thank you for your feedback! We value your input.', 'success');
+            document.getElementById('fbName').value = '';
+            document.getElementById('fbEmail').value = '';
+            document.getElementById('fbPhone').value = '';
+            document.getElementById('fbMsg').value = '';
+            setTimeout(() => hideAlert(alertEl), 4000);
+        }
+
+        // ============================================================
+        // FAQ TOGGLE
+        // ============================================================
+
+        function toggleFaq(el) {
+            const item = el.closest('.faq-item');
+            item.classList.toggle('open');
+        }
+
+        // ============================================================
+        // INIT
+        // ============================================================
+
+        // Show home by default
+        updateHomeStats();
+        populateProductSelects();
+        renderAdminView();
+        renderDistView();
+        renderSMView();
+
+        // Set default dates for reports
+        const today = todayStr();
+        const lastMonth = new Date();
+        lastMonth.setMonth(lastMonth.getMonth() - 1);
+        const lmStr = lastMonth.toISOString().slice(0, 10);
+        document.querySelectorAll('#admFromDate, #distRepFrom, #smRepFrom').forEach(el => el.value = lmStr);
+        document.querySelectorAll('#admToDate, #distRepTo, #smRepTo').forEach(el => el.value = today);
+
+        console.log('✅ DistributorsOnline ready!');
+        console.log('📦 Admin: admin / admin123');
+        console.log('📦 Distributor: dist1 / dist123');
+        console.log('📦 Sales Manager: mgr1 / mgr123');
+    </script>
+
+</body>
+</html>

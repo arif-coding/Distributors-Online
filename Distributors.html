@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DistributorsOnline · Complete Project</title>
+    <!-- Font Awesome (optional, for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ------- GLOBAL RESET & TYPOGRAPHY ------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #f4f7fc;
+            color: #1e2b3c;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 2rem 2.5rem;
+            transition: all 0.2s;
+        }
+
+        /* ------- HEADER / NAV ------- */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #e9edf4;
+            padding-bottom: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0a2a44;
+            letter-spacing: -0.5px;
+        }
+
+        .logo h1 i {
+            color: #2a7de1;
+            margin-right: 8px;
+        }
+
+        .logo span {
+            font-weight: 400;
+            color: #4a6a85;
+            font-size: 0.9rem;
+            display: block;
+            margin-top: -4px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e3b5c;
+            padding: 0.4rem 0.8rem;
+            border-radius: 40px;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #e6eff9;
+            color: #0a2a44;
+        }
+
+        .nav-links a i {
+            margin-right: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* ------- SECTION TITLES ------- */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0a2a44;
+            margin: 1.8rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #dce5f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: #2a7de1;
+            font-size: 1.8rem;
+        }
+
+        .sub-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #2a4a6a;
+            margin: 1.5rem 0 0.8rem 0;
+        }
+
+        /* ------- CARDS / GRID ------- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 1.5rem 0 2rem 0;
+        }
+
+        .card {
+            background: #f9fbfe;
+            border-radius: 20px;
+            padding: 1.5rem 1.6rem;
+            border: 1px solid #e9edf4;
+            transition: 0.25s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #c0d4e8;
+            box-shadow: 0 12px 28px -8px rgba(42, 125, 225, 0.12);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0a2a44;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 i {
+            color: #2a7de1;
+            font-size: 1.4rem;
+            width: 2rem;
+        }
+
+        .card p,
+        .card li {
+            color: #2d4a6a;
+            font-size: 0.95rem;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 0.6rem;
+        }
+
+        .card ul li {
+            padding: 0.25rem 0;
+            border-bottom: 1px dashed #e9edf4;
+        }
+
+        .card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .card ul li i {
+            color: #2a7de1;
+            width: 1.4rem;
+            font-size: 0.85rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dce5f0;
+            color: #1e3b5c;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+            margin-left: 6px;
+        }
+
+        /* ------- TABLES ------- */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.2rem 0 2rem 0;
+            border-radius: 16px;
+            border: 1px solid #e9edf4;
+            background: #fbfdff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        th {
+            background: #eef3fa;
+            color: #0a2a44;
+            font-weight: 600;
+            padding: 0.9rem 1rem;
+            text-align: left;
+            border-bottom: 2px solid #dce5f0;
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #e9edf4;
+            color: #1e3b5c;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight-blue {
+            background: #f2f8ff;
+        }
+
+        /* ------- CODE BLOCKS ------- */
+        .code-block {
+            background: #0d1a2b;
+            color: #e3eaf3;
+            border-radius: 16px;
+            padding: 1.2rem 1.6rem;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin: 1.2rem 0 1.8rem 0;
+            border: 1px solid #1e3349;
+            line-height: 1.5;
+        }
+
+        .code-block .tag {
+            color: #7aa9ff;
+        }
+
+        .code-block .attr {
+            color: #f5b87e;
+        }
+
+        .code-block .str {
+            color: #b1d67a;
+        }
+
+        .code-block .cmt {
+            color: #6a8ba0;
+            font-style: italic;
+        }
+
+        .code-block .kw {
+            color: #c792ea;
+        }
+
+        .code-block .func {
+            color: #82b1ff;
+        }
+
+        /* ------- FEATURE LIST ------- */
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.8rem 1.5rem;
+            margin: 0.8rem 0 1.5rem 0;
+            padding-left: 0.5rem;
+        }
+
+        .feature-list li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .feature-list li i {
+            color: #2a7de1;
+            font-size: 1rem;
+            width: 1.4rem;
+        }
+
+        /* ------- FOOTER ------- */
+        .footer {
+            margin-top: 3rem;
+            padding-top: 1.8rem;
+            border-top: 2px solid #e9edf4;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            color: #4a6a85;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #0a2a44;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ------- RESPONSIVE ------- */
+        @media (max-width: 760px) {
+            .container {
+                padding: 1.2rem 1rem;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.8rem;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 0.3rem 0.8rem;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+                padding: 0.3rem 0.6rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* extra spacing */
+        .mt-1 {
+            margin-top: 1rem;
+        }
+
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.8rem;
+            align-items: center;
+        }
+
+        .pill {
+            background: #eef3fa;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1e3b5c;
+        }
+
+        .hr-light {
+            border: none;
+            border-top: 2px dashed #dce5f0;
+            margin: 1.8rem 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ==================== HEADER ==================== -->
+        <header class="header">
+            <div class="logo">
+                <h1><i class="fas fa-boxes"></i> DistributorsOnline</h1>
+                <span>Sales Management · JSP + Oracle 11g</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#modules"><i class="fas fa-layer-group"></i> Modules</a></li>
+                    <li><a href="#database"><i class="fas fa-database"></i> DB Schema</a></li>
+                    <li><a href="#code"><i class="fas fa-code"></i> Code</a></li>
+                    <li><a href="#testing"><i class="fas fa-vial"></i> Testing</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- ==================== HOME ==================== -->
+        <section id="home">
+            <div
+                style="background: linear-gradient(145deg, #e8f0fe, #ffffff); border-radius: 24px; padding: 2rem 2.2rem; margin-bottom: 1.5rem; border: 1px solid #dce5f0;">
+                <h2
+                    style="font-size: 2.2rem; font-weight: 700; color: #0a2a44; display: flex; align-items: center; gap: 16px;">
+                    <i class="fas fa-chart-line" style="color: #2a7de1;"></i>
+                    Distributors Online – Complete Web Application
+                </h2>
+                <p style="font-size: 1.1rem; color: #1e3b5c; max-width: 800px; margin-top: 0.3rem;">
+                    A JSP &amp; Oracle 11g based system for <strong>sales analysis, distributor management,</strong>
+                    and <strong>centralized control</strong> of product movement across zones.
+                </p>
+                <div class="flex-row mt-1">
+                    <span class="pill"><i class="fas fa-check-circle" style="color: #2a7de1;"></i> JSP + Servlet</span>
+                    <span class="pill"><i class="fas fa-check-circle" style="color: #2a7de1;"></i> Oracle 11g</span>
+                    <span class="pill"><i class="fas fa-check-circle" style="color: #2a7de1;"></i> HTML5 / CSS3</span>
+                    <span class="pill"><i class="fas fa-check-circle" style="color: #2a7de1;"></i> NetBeans 8.0.1</span>
+                    <span class="pill"><i class="fas fa-check-circle" style="color: #2a7de1;"></i> Apache Tomcat</span>
+                </div>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 1.8rem;">
+                <div style="background: #f9fbfe; border-radius: 16px; padding: 1rem 1.2rem; border: 1px solid #e9edf4;">
+                    <i class="fas fa-user-shield" style="color: #2a7de1; font-size: 1.6rem;"></i>
+                    <h4 style="margin: 0.2rem 0 0 0; font-size: 1rem;">Admin</h4>
+                    <p style="font-size: 0.85rem; color: #4a6a85;">Veto rights · manage users &amp; products</p>
+                </div>
+                <div style="background: #f9fbfe; border-radius: 16px; padding: 1rem 1.2rem; border: 1px solid #e9edf4;">
+                    <i class="fas fa-truck" style="color: #2a7de1; font-size: 1.6rem;"></i>
+                    <h4 style="margin: 0.2rem 0 0 0; font-size: 1rem;">Distributors</h4>
+                    <p style="font-size: 0.85rem; color: #4a6a85;">Daily sales entry · weekly targets</p>
+                </div>
+                <div style="background: #f9fbfe; border-radius: 16px; padding: 1rem 1.2rem; border: 1px solid #e9edf4;">
+                    <i class="fas fa-user-tie" style="color: #2a7de1; font-size: 1.6rem;"></i>
+                    <h4 style="margin: 0.2rem 0 0 0; font-size: 1rem;">Sales Managers</h4>
+                    <p style="font-size: 0.85rem; color: #4a6a85;">Monitor reps · area-wise reports</p>
+                </div>
+                <div style="background: #f9fbfe; border-radius: 16px; padding: 1rem 1.2rem; border: 1px solid #e9edf4;">
+                    <i class="fas fa-file-alt" style="color: #2a7de1; font-size: 1.6rem;"></i>
+                    <h4 style="margin: 0.2rem 0 0 0; font-size: 1rem;">Reports</h4>
+                    <p style="font-size: 0.85rem; color: #4a6a85;">Sales · product · zone performance</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="hr-light" />
+
+        <!-- ==================== MODULES ==================== -->
+        <section id="modules">
+            <h2 class="section-title"><i class="fas fa-layer-group"></i> Project Modules</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3><i class="fas fa-user-cog"></i> Administrative</h3>
+                    <ul>
+                        <li><i class="fas fa-plus-circle"></i> Add/Remove users</li>
+                        <li><i class="fas fa-edit"></i> Update product details</li>
+                        <li><i class="fas fa-envelope"></i> Send mails to all</li>
+                        <li><i class="fas fa-database"></i> Full database control</li>
+                    </ul>
+                    <span class="badge">Veto rights</span>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-truck-loading"></i> Distributors</h3>
+                    <ul>
+                        <li><i class="fas fa-pen"></i> Daily sales entry</li>
+                        <li><i class="fas fa-bullseye"></i> Set weekly targets</li>
+                        <li><i class="fas fa-chart-bar"></i> Evaluate progress</li>
+                        <li><i class="fas fa-eye"></i> View own sales</li>
+                    </ul>
+                    <span class="badge">Sales submission</span>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-user-tie"></i> Sales Managers</h3>
+                    <ul>
+                        <li><i class="fas fa-pen"></i> Daily sales entry</li>
+                        <li><i class="fas fa-flag"></i> Daily targets for reps</li>
+                        <li><i class="fas fa-map-marked-alt"></i> Area-wise analysis</li>
+                        <li><i class="fas fa-file-signature"></i> Rep performance</li>
+                    </ul>
+                    <span class="badge">Zone monitoring</span>
+                </div>
+            </div>
+            <p style="color: #4a6a85; font-style: italic; margin-top: -0.5rem;">
+                <i class="fas fa-info-circle" style="color: #2a7de1;"></i> Each module has role-based access.
+                Sub‑modules may increase during implementation.
+            </p>
+        </section>
+
+        <hr class="hr-light" />
+
+        <!-- ==================== DATABASE SCHEMA ==================== -->
+        <section id="database">
+            <h2 class="section-title"><i class="fas fa-database"></i> Database Schema (Oracle 11g)</h2>
+            <p style="color: #2d4a6a; margin-bottom: 0.8rem;">Five core tables with primary/foreign keys.</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Table</th>
+                            <th>Field</th>
+                            <th>Data Type</th>
+                            <th>Constraint</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="3"><strong>Admin</strong></td>
+                            <td>Ad_Id</td>
+                            <td>Varchar2(30)</td>
+                            <td>PK</td>
+                            <td>Admin ID</td>
+                        </tr>
+                        <tr>
+                            <td>Admin name</td>
+                            <td>Varchar2(50)</td>
+                            <td>NOT NULL</td>
+                            <td>User name</td>
+                        </tr>
+                        <tr>
+                            <td>Password</td>
+                            <td>Varchar2(30)</td>
+                            <td>NOT NULL</td>
+                            <td>Password</td>
+                        </tr>
+
+                        <tr class="highlight-blue">
+                            <td rowspan="7"><strong>Distributor</strong></td>
+                            <td>D_id</td>
+                            <td>Varchar2(10)</td>
+                            <td>PK</td>
+                            <td>Distributor ID</td>
+                        </tr>
+                        <tr class="highlight-blue">
+                            <td>Password</td>
+                            <td>Varchar2(30)</td>
+                            <td>NOT NULL</td>
+                            <td>–</td>
+                        </tr>
+                        <tr class="highlight-blue">
+                            <td>fname</td>
+                            <td>Varchar2(40)</td>
+                            <td>NOT NULL</td>
+                            <td>First name</td>
+                        </tr>
+                        <tr class="highlight-blue">
+                            <td>Iname</td>
+                            <td>Varchar2(100)</td>
+                            <td>NOT NULL</td>
+                            <td>Last name</td>
+                        </tr>
+                        <tr class="highlight-blue">
+                            <td>loc</td>
+                            <td>Varchar2(10)</td>
+                            <td>NOT NULL</td>
+                            <td>Location</td>
+                        </tr>
+                        <tr class="highlight-blue">
+                            <td>Products_Id</td>
+                            <td>Varchar2(30)</td>
+                            <td>NOT NULL</td>
+                            <td>Product ID</td>
+                        </tr>
+                        <tr class="highlight-blue">
+                            <td>Product Details</td>
+                            <td>Varchar2(50)</td>
+                            <td>NOT NULL</td>
+                            <td>–</td>
+                        </tr>
+
+                        <tr>
+                            <td rowspan="7"><strong>Sales Manager</strong></td>
+                            <td>S_id</td>
+                            <td>Varchar2(10)</td>
+                            <td>PK</td>
+                            <td>Sales Manager ID</td>
+                        </tr>
+                        <tr>
+                            <td>Password</td>
+                            <td>Varchar2(30)</td>
+                            <td>NOT NULL</td>
+                            <td>–</td>
+                        </tr>
+                        <tr>
+                            <td>fname</td>
+                            <td>Varchar2(40)</td>
+                            <td>NOT NULL</td>
+                            <td>First name</td>
+                        </tr>
+                        <tr>
+                            <td>Iname</td>
+                            <td>Varchar2(100)</td>
+                            <td>NOT NULL</td>
+                            <td>Last name</td>
+                        </tr>
+                        <tr>
+                            <td>loc</td>
+                            <td>Varchar2(10)</td>
+                            <td>NOT NULL</td>
+                            <td>Location</td>
+                        </tr>
+                        <tr>
+                            <td>Products_id</td>
+                            <td>Varchar2(30)</td>
+                            <td>NOT NULL</td>
+                            <td>Product ID</td>
+                        </tr>
+                        <tr>
+                            <td>Product Details</td>
+                            <td>Varchar2(50)</td>
+                            <td>NOT NULL</td>
+                            <td>–</td>
+                        </tr>
+
+                        <tr class="highlight-blue">
+                            <td rowspan="4"><strong>Sales</strong></td>
+                            <td>Sale_id</td>
+                            <td>Varchar2(50)</td>
+                            <td>PK</td>
+                            <td>Sale ID</td>
+                        </tr>
+                        <tr class="highlight-blue">
+                            <td>Product_id</td>
+                            <td>Varchar2(50)</td>
+                            <td>FK</td>
+                            <td>Product ID</td>
+                        </tr>
+                        <tr class="highlight-blue">
+                            <td>Product name</td>
+                            <td>Varchar2(50)</td>
+                            <td>NOT NULL</td>
+                            <td>–</td>
+                        </tr>
+                        <tr class="highlight-blue">
+                            <td>Date</td>
+                            <td>Date</td>
+                            <td>–</td>
+                            <td>Date of sale</td>
+                        </tr>
+
+                        <tr>
+                            <td rowspan="3"><strong>Contact</strong></td>
+                            <td>Id</td>
+                            <td>Varchar2(50)</td>
+                            <td>PK</td>
+                            <td>Contact ID</td>
+                        </tr>
+                        <tr>
+                            <td>Contact number</td>
+                            <td>Varchar2(50)</td>
+                            <td>NOT NULL</td>
+                            <td>–</td>
+                        </tr>
+                        <tr>
+                            <td>EmailId</td>
+                            <td>Varchar2(50)</td>
+                            <td>NOT NULL</td>
+                            <td>Admin email</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div
+                style="background: #f2f8ff; border-radius: 14px; padding: 1rem 1.6rem; border-left: 5px solid #2a7de1; margin: 1.2rem 0;">
+                <p style="margin: 0; color: #0a2a44;"><i class="fas fa-check-circle" style="color: #2a7de1;"></i>
+                    <strong>Relations:</strong> Sales.Product_id → Product table (not shown) · Distributor.Products_Id →
+                    Product · Sales Manager.Products_id → Product</p>
+            </div>
+        </section>
+
+        <hr class="hr-light" />
+
+        <!-- ==================== CODE SNIPPETS ==================== -->
+        <section id="code">
+            <h2 class="section-title"><i class="fas fa-code"></i> Key Code Samples</h2>
+            <p style="color: #2d4a6a;">Complete JSP + Servlet + Oracle connectivity. Below are essential excerpts.</p>
+
+            <!-- Index.jsp -->
+            <div style="margin-top: 1.8rem;">
+                <h4 style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #0a2a44;">
+                    <i class="fas fa-file-code" style="color: #2a7de1;"></i> index.jsp – Home page
+                    <span class="badge">JSP</span>
+                </h4>
+                <div class="code-block">&lt;%@ include file="login.html" %&gt;
+                    &lt;div class="wrapper row1"&gt;
+                    &lt;header id="header" class="clear"&gt;
+                    &lt;div id="hgroup"&gt;
+                    &lt;h1&gt;&lt;a href="#"&gt;DistributorsOnline&lt;/a&gt;&lt;/h1&gt;
+                    &lt;h2&gt;&lt;/h2&gt;
+                    &lt;/div&gt;
+                    &lt;nav&gt;
+                    &lt;ul&gt;
+                    &lt;li&gt;&lt;a href="index.jsp"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="AdminSign.html"&gt;Admin&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="dislogin.jsp"&gt;Distributors&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="salentryframe.html"&gt;Sales Managers&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="aboutUs.jsp"&gt;About us&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="contact.jsp"&gt;Contact us&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="feedback.jsp"&gt;Feedback&lt;/a&gt;&lt;/li&gt;
+                    &lt;/ul&gt;
+                    &lt;/nav&gt;
+                    &lt;/header&gt;
+                    &lt;/div&gt;</div>
+            </div>
+
+            <!-- Servlet: DisSign.java -->
+            <div style="margin-top: 1.8rem;">
+                <h4 style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #0a2a44;">
+                    <i class="fas fa-file-code" style="color: #2a7de1;"></i> DisSign.java – Distributor Registration
+                    Servlet
+                    <span class="badge">Servlet</span>
+                </h4>
+                <div class="code-block"><span class="kw">public class</span> <span class="func">dissign1</span> <span
+                        class="kw">extends</span> HttpServlet {
+                    <span class="kw">public void</span> <span class="func">doPost</span>(HttpServletRequest req,
+                    HttpServletResponse res)
+                    <span class="kw">throws</span> ServletException, IOException {
+                    <span class="cmt">// Oracle connection</span>
+                    Class.forName(<span class="str">"oracle.jdbc.OracleDriver"</span>);
+                    Connection con = DriverManager.getConnection(
+                    <span class="str">"jdbc:oracle:thin:@localhost:1521:XE"</span>,
+                    <span class="str">"distributor"</span>, <span class="str">"distributor"</span>);
+                    <span class="cmt">// Insert into disdetails and login tables</span>
+                    PreparedStatement st = con.prepareStatement(
+                    <span class="str">"INSERT INTO disdetails VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)"</span>);
+                    st.setString(1, req.getParameter(<span class="str">"t1"</span>).toUpperCase());
+                    st.setString(2, req.getParameter(<span class="str">"t2"</span>));
+                    <span class="cmt">// ... more fields</span>
+                    st.execute();
+                    out.println(<span class="str">"&lt;h2&gt;Registration Successful!&lt;/h2&gt;"</span>);
+                    }
+                    }
+                </div>
+            </div>
+
+            <!-- Feedback.java -->
+            <div style="margin-top: 1.8rem;">
+                <h4 style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #0a2a44;">
+                    <i class="fas fa-file-code" style="color: #2a7de1;"></i> Feedback.java – Feedback Handler
+                    <span class="badge">Servlet</span>
+                </h4>
+                <div class="code-block"><span class="kw">public class</span> <span class="func">Feedback</span> <span
+                        class="kw">extends</span> HttpServlet {
+                    <span class="kw">public void</span> <span class="func">doPost</span>(HttpServletRequest req,
+                    HttpServletResponse res)
+                    <span class="kw">throws</span> ServletException, IOException {
+                    <span class="cmt">// Insert feedback into Oracle</span>
+                    Connection con = DriverManager.getConnection(
+                    <span class="str">"jdbc:oracle:thin:@localhost:1521:XE"</span>,
+                    <span class="str">"distributor"</span>, <span class="str">"distributor"</span>);
+                    PreparedStatement ps = con.prepareStatement(
+                    <span class="str">"INSERT INTO feedback (id, name, phone, email, subject, enquiry) VALUES
+                        (?,?,?,?,?,?)"</span>);
+                    ps.setString(1, generateId());
+                    ps.setString(2, req.getParameter(<span class="str">"name"</span>));
+                    <span class="cmt">// ...</span>
+                    ps.execute();
+                    out.println(<span class="str">"&lt;h3&gt;Thank you for your feedback!&lt;/h3&gt;"</span>);
+                    }
+                    }
+                </div>
+            </div>
+
+            <!-- Oracle connection snippet -->
+            <div style="margin-top: 1.8rem;">
+                <h4 style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #0a2a44;">
+                    <i class="fas fa-plug" style="color: #2a7de1;"></i> Oracle 11g JDBC Connection
+                    <span class="badge">JDBC</span>
+                </h4>
+                <div class="code-block"><span class="kw">try</span> {
+                    Class.forName(<span class="str">"oracle.jdbc.OracleDriver"</span>);
+                    Connection con = DriverManager.getConnection(
+                    <span class="str">"jdbc:oracle:thin:@localhost:1521:XE"</span>,
+                    <span class="str">"distributor"</span>,
+                    <span class="str">"distributor"</span>
+                    );
+                    Statement st = con.createStatement();
+                    ResultSet rs = st.executeQuery(<span class="str">"SELECT * FROM product"</span>);
+                    <span class="cmt">// process results...</span>
+                    rs.close(); st.close(); con.close();
+                    } <span class="kw">catch</span> (Exception e) { e.printStackTrace(); }
+                </div>
+            </div>
+
+            <!-- CSS Layout -->
+            <div style="margin-top: 1.8rem;">
+                <h4 style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #0a2a44;">
+                    <i class="fas fa-paint-brush" style="color: #2a7de1;"></i> layout.css – Core Styles
+                    <span class="badge">CSS</span>
+                </h4>
+                <div class="code-block"><span class="cmt">/* Layout for DistributorsOnline */</span>
+                    <span class="tag">body</span> { margin:0; padding:0; font-size:13px; font-family:Georgia, serif;
+                    color:#979797; background:#ccc; }
+                    <span class="tag">.wrapper</span> { display:block; width:960px; margin:0 auto; }
+                    <span class="tag">#header</span> { display:block; width:960px; }
+                    <span class="tag">.one_third</span> { width:300px; float:left; margin-right:30px; }
+                    <span class="tag">.two_third</span> { width:630px; float:left; }
+                    <span class="tag">.clear</span>::after { content:""; display:block; clear:both; }
+                </div>
+            </div>
+
+            <div
+                style="background: #f2f8ff; border-radius: 14px; padding: 1rem 1.6rem; border-left: 5px solid #2a7de1; margin-top: 1.2rem;">
+                <p style="margin: 0; color: #0a2a44;">
+                    <i class="fas fa-folder-open" style="color: #2a7de1;"></i>
+                    <strong>Complete project structure:</strong> JSP pages (index, aboutUs, contact, feedback, dislogin,
+                    salSign, etc.),
+                    Servlets (AdminAddChange, DisSign, Feedback, PassChange, ProductAdd, SalDetail, SalReport, etc.),
+                    Oracle tables (Admin, Distributor, SalesManager, Sales, Contact).
+                </p>
+            </div>
+        </section>
+
+        <hr class="hr-light" />
+
+        <!-- ==================== TESTING ==================== -->
+        <section id="testing">
+            <h2 class="section-title"><i class="fas fa-vial"></i> Testing &amp; Validation</h2>
+            <p style="color: #2d4a6a;">Unit, system, and acceptance testing strategies applied.</p>
+
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+                <div class="card">
+                    <h3><i class="fas fa-cubes"></i> Unit Testing</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Each module tested independently</li>
+                        <li><i class="fas fa-check"></i> Logic &amp; syntax errors caught</li>
+                        <li><i class="fas fa-check"></i> Bottom-up approach</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-sync-alt"></i> System Testing</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Integration of all subsystems</li>
+                        <li><i class="fas fa-check"></i> Peak load &amp; recovery tests</li>
+                        <li><i class="fas fa-check"></i> User acceptance validation</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-shield-alt"></i> Security Checks</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Login with role-based access</li>
+                        <li><i class="fas fa-check"></i> Password encryption (in practice)</li>
+                        <li><i class="fas fa-check"></i> Session management</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="table-wrap" style="margin-top: 0.5rem;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Test Case</th>
+                            <th>Actual Result</th>
+                            <th>Expected Result</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Login (registered user)</td>
+                            <td>User enters website</td>
+                            <td>Redirect to personal page</td>
+                            <td><span style="color:#2a7de1;">✔ PASS</span></td>
+                        </tr>
+                        <tr>
+                            <td>Username validation</td>
+                            <td>Numbers accepted</td>
+                            <td>Only letters; error otherwise</td>
+                            <td><span style="color:#c0392b;">✘ FAIL</span> <span class="badge">fix</span></td>
+                        </tr>
+                        <tr>
+                            <td>Password masking</td>
+                            <td>Shown as *</td>
+                            <td>Hidden characters</td>
+                            <td><span style="color:#2a7de1;">✔ PASS</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sign out link</td>
+                            <td>Session ends, returns to home</td>
+                            <td>Session terminated</td>
+                            <td><span style="color:#2a7de1;">✔ PASS</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sales entry form</td>
+                            <td>Data inserted into Sales table</td>
+                            <td>Record saved with validations</td>
+                            <td><span style="color:#2a7de1;">✔ PASS</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <hr class="hr-light" />
+
+        <!-- ==================== MAINTENANCE & FUTURE ==================== -->
+        <section id="maintenance" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.2rem;">
+            <div>
+                <h3 style="font-size: 1.2rem; display: flex; align-items: center; gap: 10px; color: #0a2a44;">
+                    <i class="fas fa-tools" style="color: #2a7de1;"></i> Maintenance
+                </h3>
+                <ul style="list-style: none; padding-left: 0; color: #2d4a6a;">
+                    <li style="padding: 0.3rem 0;"><i class="fas fa-bug" style="color: #2a7de1; width: 1.6rem;"></i>
+                        Compilation &amp; runtime error handling</li>
+                    <li style="padding: 0.3rem 0;"><i class="fas fa-sync-alt"
+                            style="color: #2a7de1; width: 1.6rem;"></i> Bug fixes after user reporting</li>
+                    <li style="padding: 0.3rem 0;"><i class="fas fa-file-alt"
+                            style="color: #2a7de1; width: 1.6rem;"></i> Documentation updates</li>
+                    <li style="padding: 0.3rem 0;"><i class="fas fa-database"
+                            style="color: #2a7de1; width: 1.6rem;"></i> Data integrity &amp; backup</li>
+                </ul>
+            </div>
+            <div>
+                <h3 style="font-size: 1.2rem; display: flex; align-items: center; gap: 10px; color: #0a2a44;">
+                    <i class="fas fa-rocket" style="color: #2a7de1;"></i> Future Scope
+                </h3>
+                <ul style="list-style: none; padding-left: 0; color: #2d4a6a;">
+                    <li style="padding: 0.3rem 0;"><i class="fas fa-chart-pie"
+                            style="color: #2a7de1; width: 1.6rem;"></i> Advanced analytics dashboards</li>
+                    <li style="padding: 0.3rem 0;"><i class="fas fa-mobile-alt"
+                            style="color: #2a7de1; width: 1.6rem;"></i> Mobile-responsive interface</li>
+                    <li style="padding: 0.3rem 0;"><i class="fas fa-bell" style="color: #2a7de1; width: 1.6rem;"></i>
+                        Real-time notifications</li>
+                    <li style="padding: 0.3rem 0;"><i class="fas fa-cloud-upload-alt"
+                            style="color: #2a7de1; width: 1.6rem;"></i> Cloud deployment (AWS / Azure)</li>
+                </ul>
+            </div>
+        </section>
+
+        <hr class="hr-light" />
+
+        <!-- ==================== BIBLIOGRAPHY ==================== -->
+        <section>
+            <h2 class="section-title"><i class="fas fa-book-open"></i> Bibliography</h2>
+            <ul
+                style="list-style: none; padding-left: 0; display: flex; flex-wrap: wrap; gap: 0.8rem 2rem; color: #1e3b5c;">
+                <li><i class="fas fa-book" style="color: #2a7de1;"></i> The Complete Reference JSP – Phil Hanna</li>
+                <li><i class="fas fa-book" style="color: #2a7de1;"></i> The Complete Reference Java – Herbert Schildt
+                </li>
+                <li><i class="fas fa-book" style="color: #2a7de1;"></i> IGNOU Blocks (MCS-024, BCS-053) – Java &amp; JSP
+                </li>
+                <li><i class="fas fa-book" style="color: #2a7de1;"></i> IGNOU Blocks (MCS-023) – Oracle</li>
+                <li><i class="fas fa-globe" style="color: #2a7de1;"></i> <a
+                        href="https://www.javatpoint.com/java-tutorial" target="_blank"
+                        style="color:#0a2a44;">javatpoint.com</a></li>
+                <li><i class="fas fa-globe" style="color: #2a7de1;"></i> <a
+                        href="https://www.w3schools.com/html/default.asp" target="_blank"
+                        style="color:#0a2a44;">w3schools.com</a></li>
+            </ul>
+        </section>
+
+        <!-- ==================== FOOTER ==================== -->
+        <footer class="footer">
+            <p>
+                <i class="fas fa-copyright" style="color: #2a7de1;"></i> 2026 DistributorsOnline &middot; All Rights
+                Reserved
+            </p>
+            <p>
+                <i class="fas fa-graduation-cap" style="color: #2a7de1;"></i> College Project &middot; JSP + Oracle 11g
+                <span style="margin-left: 1.2rem;">
+                    <i class="fas fa-code" style="color: #2a7de1;"></i> by <strong>Anurag</strong>
+                </span>
+            </p>
+        </footer>
+
+    </div>
+    <!-- end container -->
+
+</body>
+
+</html>
